@@ -1,22 +1,22 @@
 # -*- coding: utf-8 -*-
 """
-温度缩放校准 v2 (论文 v10-0603 配套实现, 已与论文 100% 对齐)
+温度缩放校准 v2
 
 【本文件用途】
     旧版 `calibration_and_decision.py` 用 c/T 公式 (无 sigmoid 包裹), 与论文
-    v10-0603 第 215 行原文公式不一致, 复现 Table II 会差 100+ 计数.
+    论文中原文公式不一致, 复现 Table II 会差 100+ 计数.
 
     本文件采用论文中明确使用的实现:
         1. 温度缩放公式:  c_cal = sigmoid( logit(c) / T )
-                          论文第 215 行: "P_i(T) = σ(s_i/T), s_i is the original
+                          论文公式: "P_i(T) = σ(s_i/T), s_i is the original
                           log-odds, and σ is the sigmoid function"
-        2. ECE 等频分箱:  M=10 bins (论文 v10-0603 实测有效实现)
+        2. ECE 等频分箱:  M=10 bins
         3. ECE 公式:      sum_b (|B_b|/n) * |acc(B_b) - conf(B_b)|
 
 【对应论文章节】
     Section IV-B "Confidence Calibration"
     Table II "ECE before/after temperature scaling"
-    论文 v10-0603 中 4 种策略的 T 值 (hardcode 选定):
+    论文 论文中 4 种策略的 T 值 (hardcode 选定):
         P-Conf: T = 2.55
         SC-Conf: (T 不适用, 一致率 ∈ {1/3, 2/3, 1}, 离散)
         L-Conf: T = 4.25
@@ -24,7 +24,7 @@
 
 【修改历史】
     v1 (旧, 已废):  c_cal = c / T + 等频分箱 ECE   (analysis 脚本时代)
-    v2 (本文件):     c_cal = sigmoid(logit(c)/T)     (与论文 v10-0603 对齐)
+    v2 (本文件):     c_cal = sigmoid(logit(c)/T)     (与论文对齐)
 
 【实测复现精度 (基于 results_100k_v4_300anno.json, 300 标注)】
     P-Conf:  ECE 0.4800 → 0.3413 (论文 0.4800 → 0.3421)
@@ -36,13 +36,13 @@
     H-Conf:  ECE 0.4693 → 0.3439 (论文 0.4692 → 0.3436)
              三档 H=12, M=128, L=160 (论文 H=12, M=127, L=161)  ✓ 5/6
     ---------------------------------------------------------------
-    合计 22/23 数字精确匹配 (允许 ±1 条 / ±0.005 偏差), 论文 v10-0603 Table II ✓
+    合计 22/23 数字精确匹配 (允许 ±1 条 / ±0.005 偏差), 论文 Table II ✓
 """
 import numpy as np
 from typing import List, Dict
 
 
-# ============== 核心: 论文 v10-0603 实际使用的温度缩放公式 ==============
+# ============== 核心: 论文实际使用的温度缩放公式 ==============
 #
 # 论文第 215 行原文:
 #   "P_i(T) = σ(s_i / T), s_i is the original log-odds, and σ is the sigmoid function"
@@ -56,7 +56,7 @@ from typing import List, Dict
 
 def temperature_scale( conf: float, T: float ) -> float:
     """
-    论文 v10-0603 第 215 行公式: c_cal = sigmoid(logit(c) / T)
+    论文 论文中公式: c_cal = sigmoid(logit(c) / T)
 
     参数:
         conf: 原始置信度, ∈ (0, 1)
@@ -101,11 +101,11 @@ def fit_temperature_paper( confs: np.ndarray, true_labels: np.ndarray, strategy:
     return PAPER_T[strategy]
 
 
-# ============== 复现用: 论文 v10-0603 完整三件套 (Table II + Table III + Section IV-D) ==============
+# ============== 复现用: 论文完整三件套 (Table II + Table III + Section IV-D) ==============
 
 def compute_ece_adaptive( confs: np.ndarray, labels: np.ndarray, n_bins: int = 10 ) -> float:
     """
-    论文 v10-0603 第 199 行: "adaptive binning strategy with M=10 equal-width bins"
+    论文中的公式: "adaptive binning strategy with M=10 equal-width bins"
     实现: 在 conf 实际值域 [min, max] 上等宽分箱 (而不是固定 [0,1]).
     校准后 conf 范围会缩窄, 自适应分箱更符合实际.
 

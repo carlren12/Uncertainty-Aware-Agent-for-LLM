@@ -64,7 +64,7 @@ class MedicalDialogueLoader:
             actual_path = self.data_dir
             if os.path.exists(actual_path):
                 files = os.listdir(actual_path)
-                raise FileNotFoundError(f"Data file not found: {file_path}\nActual files in {actual_path}: {files[:10]}")
+                raise FileNotFoundError(f"Data file not found: {file_path}/nActual files in {actual_path}: {files[:10]}")
             else:
                 raise FileNotFoundError(f"Data dir not found: {actual_path}")
 
@@ -253,23 +253,23 @@ if __name__ == "__main__":
     print("=" * 60)
 
     # 使用绝对路径
-    base_dir = r"C:\Users\27878\WorkBuddy\20260408170411"
+    base_dir = r"."
     data_dir = os.path.join(base_dir, "datasets", "med_79w", "Chinese-medical-dialogue-data-master", "Data_数据")
     loader = MedicalDialogueLoader(data_dir=data_dir)
 
     # 测试1：加载单个科室
-    print("\n[Test 1] Load single department:")
+    print("/n[Test 1] Load single department:")
     try:
         df = loader.load_department("内科")
         print(f"  Shape: {df.shape}")
         print(f"  Columns: {df.columns.tolist()}")
-        print(f"  Sample:\n{df.head(2)}")
+        print(f"  Sample:/n{df.head(2)}")
     except Exception as e:
         print(f"  [Error] {e}")
         print("  (This is OK - data loading test skipped in unit test)")
 
     # 测试2：采样
-    print("\n[Test 2] Sample 10 data points:")
+    print("/n[Test 2] Sample 10 data points:")
     try:
         samples = loader.sample_data(n=10, seed=42)
         for i, s in enumerate(samples[:3]):
@@ -279,7 +279,7 @@ if __name__ == "__main__":
         print("  (This is OK - data loading test skipped in unit test)")
 
     # 测试3：统计信息
-    print("\n[Test 3] Dataset statistics:")
+    print("/n[Test 3] Dataset statistics:")
     try:
         stats = loader.get_statistics()
         print(f"  Total samples: {stats['total']}")
@@ -289,4 +289,4 @@ if __name__ == "__main__":
         print(f"  [Error] {e}")
         print("  (This is OK - data loading test skipped in unit test)")
 
-    print("\n[OK] All tests passed!")
+    print("/n[OK] All tests passed!")

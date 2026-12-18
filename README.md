@@ -2,7 +2,7 @@
 
 Official code repository for the paper:
 
-> Hao Ren, Linghe Kong, and Guanjie Zheng. **DataCleanAgent: An Uncertainty-Aware Agent for LLM Data Cleaning.**
+> A paper describing this system is under double-blind review.
 
 ## Overview
 

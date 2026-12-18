@@ -9,18 +9,18 @@ import os
 # 注意：API 密钥一律从环境变量读取，请勿在代码中硬编码密钥。
 # 使用前请先设置环境变量（见 README.md 的 "Configuration" 一节）：
 #   export LOCAL_VLLM_URL="http://<your-gpu-server>:8002/v1"
-#   export LOCAL_VLLM_API_KEY="local-dev"
+#   export LOCAL_VLLM_API_KEY="your-local-vllm-api-key"
 #   export CLAW_API_KEY="your-claw-api-key"
 #   export ZHIPU_API_KEY="your-zhipu-api-key"
 
 # 主模型：本地 vLLM GPU 推理（Qwen2.5-7B）
 LOCAL_VLLM_URL = os.getenv("LOCAL_VLLM_URL", "http://localhost:8002/v1")
-LOCAL_VLLM_API_KEY = os.getenv("LOCAL_VLLM_API_KEY", "local-dev")
+LOCAL_VLLM_API_KEY = os.getenv("LOCAL_VLLM_API_KEY", "your-local-vllm-api-key")
 LOCAL_VLLM_MODEL = "Qwen2.5-7B"
 
-# 备选：交大 CLAW API（远程，不推荐大规模实验）
+# Optional: institution CLAW API (remote)
 CLAW_API_KEY = os.getenv("CLAW_API_KEY", "")
-CLAW_BASE_URL = "https://models.sjtu.edu.cn/api/v1"
+CLAW_BASE_URL = os.getenv("CLAW_BASE_URL", "")
 
 # 备选智谱 GLM-4-Flash（免费额度）
 ZHIPU_API_KEY = os.getenv("ZHIPU_API_KEY", "")
@@ -156,7 +156,7 @@ THRESHOLD_CONFIG = {
 # ============ 数据配置 ============
 DATA_CONFIG = {
     # 医疗对话数据集路径（绝对路径）
-    "med_dialogue_dir": r"C:\Users\27878\WorkBuddy\20260408170411\datasets\med_79w\Chinese-medical-dialogue-data-master\Data_数据",
+    "med_dialogue_dir": r"./data/med_79w/Chinese-medical-dialogue-data-master/Data_数据",
 
     # 科室文件夹和文件映射（实际目录结构）
     "departments": {

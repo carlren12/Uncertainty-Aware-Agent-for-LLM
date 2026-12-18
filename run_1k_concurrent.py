@@ -12,12 +12,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # ==================== 配置 ====================
 MODEL          = "Qwen2.5-7B"
 API_URL        = "http://localhost:8002/v1/chat/completions"
-HEADERS        = {"Authorization": "Bearer local-dev", "Content-Type": "application/json"}
+HEADERS        = {"Authorization": "Bearer your-local-vllm-api-key", "Content-Type": "application/json"}
 
 # 数据文件
-DATA_FILE      = "/data/users/renhao/datasets/med_79w/data_test_1k.csv"
-OUTPUT_FILE    = "/data/users/renhao/experiment/results_1k_concurrent.json"
-LOG_FILE       = "/data/users/renhao/experiment/run_1k_concurrent.log"
+DATA_FILE      = "./data/med_79w/data_test_1k.csv"
+OUTPUT_FILE    = "./data/experiment/results_1k_concurrent.json"
+LOG_FILE       = "./data/experiment/run_1k_concurrent.log"
 SAVE_EVERY     = 50
 MAX_SAMPLES    = 1000
 SC_ROUNDS      = 3

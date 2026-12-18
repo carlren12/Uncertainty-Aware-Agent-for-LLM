@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 四种置信度估计策略实现
-基于开题报告的策略一至策略四
+四种置信度估计策略
 
 策略一：Prompt-based - 通过Prompt引导LLM输出置信度
 策略二：Self-Consistency - 多次采样，统计一致性

@@ -6,9 +6,9 @@ import random
 random.seed(42)
 
 # ===== 路径配置 =====
-DATA_DIR = r"C:\Users\27878\WorkBuddy\20260408170411\datasets\med_79w\Chinese-medical-dialogue-data-master\Data_数据"
-ANNOTATION_FILE = r"C:\Users\27878\WorkBuddy\20260408170411\outputs\annotation\annotation_100_v4.csv"
-OUTPUT_DIR = r"C:\Users\27878\WorkBuddy\20260408170411\outputs\experiment"
+DATA_DIR = r"./data/med_79w/Chinese-medical-dialogue-data-master/Data_数据"
+ANNOTATION_FILE = r"./output/annotation/annotation_100_v4.csv"
+OUTPUT_DIR = r"./output/experiment"
 
 # ===== 步骤1：合并所有科室数据 =====
 print("=" * 60)
@@ -49,7 +49,7 @@ with open(total_file, 'w', encoding='utf-8-sig', newline='') as f:
 print("  -> 已保存: %s" % total_file)
 
 # ===== 步骤2：按比例抽样10W条 =====
-print("\n" + "=" * 60)
+print("/n" + "=" * 60)
 print("[2/4] 生成10W条实验数据（按比例抽样）...")
 
 sample_10w = random.sample(all_rows, 100000)
@@ -64,7 +64,7 @@ with open(exp_10w_file, 'w', encoding='utf-8-sig', newline='') as f:
 print("  -> 已保存: %s" % exp_10w_file)
 
 # ===== 步骤3：按比例抽样1000条 =====
-print("\n" + "=" * 60)
+print("/n" + "=" * 60)
 print("[3/4] 生成1000条测试数据（按比例抽样）...")
 
 sample_1k = random.sample(all_rows, 1000)
@@ -79,7 +79,7 @@ with open(test_1k_file, 'w', encoding='utf-8-sig', newline='') as f:
 print("  -> 已保存: %s" % test_1k_file)
 
 # ===== 步骤4：替换前100条（保持department不变） =====
-print("\n" + "=" * 60)
+print("/n" + "=" * 60)
 print("[4/4] 将专家标注替换到前100行（保持department不变）...")
 
 # 读取专家标注
@@ -127,7 +127,7 @@ def replace_first_n_rows(filepath, annotations):
 replace_first_n_rows(exp_10w_file, annotations)
 replace_first_n_rows(test_1k_file, annotations)
 
-print("\n" + "=" * 60)
+print("/n" + "=" * 60)
 print("完成！")
 print("  1. 总数据: %s (%d 条)" % (total_file, len(all_rows)))
 print("  2. 10W实验: %s (前100条question/answer已替换为专家标注，department保持原样)" % exp_10w_file)
